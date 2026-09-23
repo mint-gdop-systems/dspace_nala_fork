@@ -10,6 +10,23 @@ public class UserContentStatsRest extends BaseObjectRest<String> {
     public static final String PLURAL_NAME = "usercontentstats";
     public static final String CATEGORY = RestModel.STATISTICS;
 
+    // ── per-spec summary fields ──────────────────────────────────────────────
+    /** EPerson UUID as a string (mirrors the path variable). */
+    private String userId;
+    /** EPerson full name. */
+    private String fullName;
+    /** EPerson e-mail address. */
+    private String email;
+    /** archivedCount + workflowCount */
+    private int totalItems;
+    /** Items that are archived or withdrawn and whose submitter is this user. */
+    private int archivedCount;
+    /** Items currently in the XML workflow submitted by this user. */
+    private int workflowCount;
+    /** Sum of dc.format.extent (digits only) across this user's archived items. */
+    private int totalPageCount;
+
+    // ── legacy nested stats (unchanged) ─────────────────────────────────────
     private MySubmissionStats mySubmission;
     private java.util.Map<String, java.util.Map<String, Integer>> myActions;
 
@@ -17,6 +34,27 @@ public class UserContentStatsRest extends BaseObjectRest<String> {
         this.mySubmission = new MySubmissionStats();
         this.myActions = new java.util.HashMap<>();
     }
+
+    public String getUserId() { return userId; }
+    public void setUserId(String userId) { this.userId = userId; }
+
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public int getTotalItems() { return totalItems; }
+    public void setTotalItems(int totalItems) { this.totalItems = totalItems; }
+
+    public int getArchivedCount() { return archivedCount; }
+    public void setArchivedCount(int archivedCount) { this.archivedCount = archivedCount; }
+
+    public int getWorkflowCount() { return workflowCount; }
+    public void setWorkflowCount(int workflowCount) { this.workflowCount = workflowCount; }
+
+    public int getTotalPageCount() { return totalPageCount; }
+    public void setTotalPageCount(int totalPageCount) { this.totalPageCount = totalPageCount; }
 
     public MySubmissionStats getMySubmission() {
         return mySubmission;

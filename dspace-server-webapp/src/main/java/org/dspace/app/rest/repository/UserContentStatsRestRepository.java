@@ -24,6 +24,7 @@ import org.dspace.content.WorkspaceItem;
 import org.dspace.content.Item;
 import org.dspace.content.MetadataValue;
 
+import org.dspace.app.rest.utils.CollectionStatsQueryHelper;
 import org.dspace.statistics.ObjectCount;
 import org.dspace.statistics.service.SolrLoggerService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,6 +59,9 @@ public class UserContentStatsRestRepository extends DSpaceRestRepository<UserCon
 
     @Autowired
     private SolrLoggerService solrLoggerService;
+
+    @Autowired
+    private CollectionStatsQueryHelper queryHelper;
 
     @Override
     @PreAuthorize("isAuthenticated()")
@@ -144,6 +148,33 @@ public class UserContentStatsRestRepository extends DSpaceRestRepository<UserCon
             }
             mySubmission.setArchived(archivedCount);
             mySubmission.setWithdrawn(withdrawnCount);
+
+            // ==========================================
+            // 4. Populate flat summary fields (per-spec)
+            // ==========================================
+            stats.setUserId(eperson.getID().toString());
+            stats.setFullName(eperson.getFullName());
+            stats.setEmail(eperson.getEmail());
+
+            // workflowCount was computed above (wfItems.size())
+            stats.setWorkflowCount(workflowCount);
+
+            // archivedCount = archived + withdrawn (both count as "in the repo")
+            int repoArchivedCount = archivedCount + withdrawnCount;
+            stats.setArchivedCount(repoArchivedCount);
+
+            // totalItems = archivedCount + workflowCount
+            stats.setTotalItems(repoArchivedCount + workflowCount);
+
+            // totalPageCount — single SQL query via helper (archived items only)
+            try {
+                int totalPageCount = queryHelper.getTotalPageCountForUser(context, epersonUuid);
+                stats.setTotalPageCount(totalPageCount);
+            } catch (Exception e) {
+                org.apache.logging.log4j.LogManager.getLogger(this.getClass())
+                        .error("Error computing page count for user {}", epersonUuid, e);
+                stats.setTotalPageCount(0);
+            }
 
             // ==========================================
             // 2. My Actions (Grouped by Workflow Step)

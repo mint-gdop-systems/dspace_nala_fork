@@ -54,12 +54,18 @@
             typically the entity name that is associated with a collection if any created or loaded 
             (that is usually specified in relationship-types.xml).
 collection to use the "archiveForm" -->
-    <name-map community-handle="123456789/207" submission-name="archiveForm" />
+<name-map collection-handle="123456789/424" submission-name="eArchiveSubmission"/>
 
+<name-map collection-handle="123456789/394" submission-name="narrativeSubmission"/>
+<name-map collection-handle="123456789/393" submission-name="theaterSubmission"/>
+    <name-map community-handle="123456789/207" submission-name="archiveForm" />
+    <name-map collection-handle="123456789/392" submission-name="greaterSpeechSubmission"/>
+<name-map collection-handle="123456789/395" submission-name="comedySubmission"/>
 <name-map collection-handle="123456789/218" submission-name="journalForm"/>
+<name-map collection-handle="123456789/396" submission-name="preacherSubmission"/>
 <name-map collection-handle="123456789/217" submission-name="newspaperForm"/>
 <name-map collection-handle="123456789/216" submission-name="magazineForm"/>
-
+<name-map collection-handle="123456789/391" submission-name="spiritualSubmission"/>
     <name-map community-handle="123456789/210" submission-name="multimediaSubmission"/>
     <name-map community-handle="123456789/208" submission-name="serialForm"/>
     <name-map collection-handle="123456789/352" submission-name="ebookForm"/>
@@ -93,27 +99,14 @@ collection to use the "archiveForm" -->
 
 
 
-    <!-- The 'step-definitions' allows you to define steps which you may wish -->
-    <!-- to "share" amongst multiple submission-item definitions. In order to -->
-    <!-- share the same step definition, you can refer to it by its unique id -->
-    <!-- defined in this section. EVERY 'step' in this section MUST have a -->
-    <!-- unique identifier in the 'id' attribute! -->
-    <!-- -->
-    <!-- Each <step-definition> REQUIRES the following attributes (@) and properties: -->
-    <!-- @id - The unique identifier for this step -->
-    <!-- -->
-    <!-- <processing-class> - The class which will process all information for -->
-    <!-- this step. The class must implement -->
-    <!-- 'org.dspace.app.rest.submit.RestProcessingStep' -->
-    <!-- (or one of the org.dspace.rest.submit.step.* classes) -->
-    <!-- This property should reference the full path of the class -->
-    <!-- (e.g. org.dspace.app.rest.submit.step.MyCustomStep) -->
-    <!-- -->
-    <!-- The following properties are OPTIONAL for each <step-definition>: -->
-    <!-- <heading> - References the message key, from the -->
-    <!-- Messages.properties -->
-    <!-- -->
+  
     <step-definitions>
+
+    <step-definition id="eArchiveForm" mandatory="true">
+    <heading>E-Archive Submission</heading>
+    <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
+    <type>submission-form</type>
+</step-definition>
         <!-- The "collection" step is a "special step" which is *REQUIRED* -->
         <!-- In DSpace, all submitted items must be immediately assigned -->
         <!-- to a collection. This step ensures that a collection is always selected. -->
@@ -124,6 +117,32 @@ collection to use the "archiveForm" -->
            
             
         </step-definition>
+        <step-definition id="narrativeForm" mandatory="true">
+    <heading>Narrative (ተራኪ) Submission</heading>
+    <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
+    <type>submission-form</type>
+</step-definition>
+
+<step-definition id="theaterForm" mandatory="true">
+    <heading>Theater Submission</heading>
+    <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
+    <type>submission-form</type>
+</step-definition>
+        <step-definition id="greaterSpeechForm" mandatory="true">
+    <heading>Greater Personal Speech Submission</heading>
+    <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
+    <type>submission-form</type>
+</step-definition>
+        <step-definition id="comedyForm" mandatory="true">
+    <heading>Comedy (Joke) Submission</heading>
+    <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
+    <type>submission-form</type>
+</step-definition>
+        <step-definition id="preacherForm" mandatory="true">
+    <heading>Preacher Submission</heading>
+    <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
+    <type>submission-form</type>
+</step-definition>
     <step-definition id="eJournalForm" mandatory="true">
     <heading>submit.progressbar.describe.stepone</heading>
     <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
@@ -359,6 +378,11 @@ collection to use the "archiveForm" -->
             <processing-class>org.dspace.app.rest.submit.step.DuplicateDetectionStep</processing-class>
             <type>duplicates</type>
         </step-definition>
+        <step-definition id="spiritualForm" mandatory="true">
+    <heading>submit.progressbar.describe.stepone</heading>
+    <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
+    <type>submission-form</type>
+</step-definition>
 
     </step-definitions>
 
@@ -377,7 +401,44 @@ collection to use the "archiveForm" -->
     <!-- -->
     <!-- -->
     <submission-definitions>
+<submission-process name="eArchiveSubmission">
+    <step id="collection"/>
+    <step id="eArchiveForm"/>
+    <step id="upload"/>
+    <step id="license"/>
+</submission-process>
 
+    <submission-process name="narrativeSubmission">
+    <step id="collection"/>
+    <step id="narrativeForm"/>
+    <step id="upload"/>
+    <step id="license"/>
+</submission-process>
+
+<submission-process name="theaterSubmission">
+    <step id="collection"/>
+    <step id="theaterForm"/>
+    <step id="upload"/>
+    <step id="license"/>
+</submission-process>
+    <submission-process name="greaterSpeechSubmission">
+    <step id="collection"/>
+    <step id="greaterSpeechForm"/>
+    <step id="upload"/>
+    <step id="license"/>
+</submission-process>
+<submission-process name="preacherSubmission">
+    <step id="collection"/>
+    <step id="preacherForm"/>
+    <step id="upload"/>
+    <step id="license"/>
+</submission-process>
+<submission-process name="comedySubmission">
+    <step id="collection"/>
+    <step id="comedyForm"/>
+    <step id="upload"/>
+    <step id="license"/>
+</submission-process>
         <!--This "traditional" process defines the DEFAULT item submission process -->
         <submission-process name="traditional">
             <!--Uncommment to display the SAMPLE step as your first step -->
@@ -625,6 +686,12 @@ collection to use the "archiveForm" -->
 <submission-process name="printedForm">
     <step id="collection"/>
     <step id="printedStep"/>
+    <step id="upload"/>
+    <step id="license"/>
+</submission-process>
+<submission-process name="spiritualSubmission">
+    <step id="collection"/>
+    <step id="spiritualForm"/>
     <step id="upload"/>
     <step id="license"/>
 </submission-process>
